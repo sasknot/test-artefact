@@ -6,9 +6,6 @@ import { router, publicProcedure } from "./lib/trpc.js";
 let tasks: TasksPayload[] = [];
 
 export const appRouter = router({
-  hello: publicProcedure
-    .input(z.object({ name: z.string().min(1) }))
-    .query(({ input }) => ({ message: `Hello, ${input.name}!` })),
   tasksBrowse: publicProcedure
     .query(() => {
       return [...tasks];

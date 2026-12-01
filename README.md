@@ -17,7 +17,7 @@ npm run dev
 
 The frontend runs at [http://localhost:3000](http://localhost:3000), the API at [http://localhost:4000](http://localhost:4000), and the API health check at [http://localhost:4000/health](http://localhost:4000/health).
 
-The web app calls the typed `hello` procedure through tRPC. Set `NEXT_PUBLIC_API_URL` to change the API origin, and set `WEB_ORIGIN` to change the allowed browser origin. The API listens on port `4000` by default; override it with `PORT`.
+Set `NEXT_PUBLIC_API_URL` to change the API origin, and set `WEB_ORIGIN` to change the allowed browser origin. The API listens on port `4000` by default; override it with `PORT`.
 
 ## Workspace commands
 
