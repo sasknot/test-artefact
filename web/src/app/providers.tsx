@@ -1,30 +1,31 @@
 "use client";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { httpBatchLink } from "@trpc/client";
-import { createTRPCReact } from "@trpc/react-query";
+import { createTRPCClient } from "@trpc/client";
 import { useState } from "react";
-import type { AppRouter } from "@repo/api";
+import type { AppRouter } from "api";
+import { createTRPCContext } from "@trpc/tanstack-react-query";
+import { createApiLink } from "@/lib/trpc-link";
 
-export const trpc = createTRPCReact<AppRouter>();
+export const {
+  TRPCProvider,
+  useTRPC,
+  useTRPCClient
+} = createTRPCContext<AppRouter>();
 
 export function Providers({ children }: Readonly<{ children: React.ReactNode }>) {
   const [queryClient] = useState(() => new QueryClient());
   const [trpcClient] = useState(() =>
-    trpc.createClient({
-      links: [
-        httpBatchLink({
-          url: `${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000"}/trpc`,
-        }),
-      ],
+    createTRPCClient<AppRouter>({
+      links: [createApiLink()],
     }),
   );
 
   return (
     <QueryClientProvider client={queryClient}>
-      <trpc.Provider client={trpcClient} queryClient={queryClient}>
+      <TRPCProvider trpcClient={trpcClient} queryClient={queryClient}>
         {children}
-      </trpc.Provider>
+      </TRPCProvider>
     </QueryClientProvider>
   );
 }

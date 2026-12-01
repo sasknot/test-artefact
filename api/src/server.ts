@@ -2,6 +2,7 @@ import cors from "cors";
 import express from "express";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { appRouter } from "./router.js";
+import { createContext } from "./lib/trpc.js";
 
 const app = express();
 const port = Number(process.env.PORT ?? 4000);
@@ -14,7 +15,7 @@ app.use(
   "/trpc",
   createExpressMiddleware({
     router: appRouter,
-    createContext: () => ({}),
+    createContext,
   }),
 );
 

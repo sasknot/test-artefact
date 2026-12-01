@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@repo/api"],
+  transpilePackages: ["api"],
 };
 
 export default nextConfig;

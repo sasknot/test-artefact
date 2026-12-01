@@ -10,21 +10,29 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@repo/api": "*",
+    "@radix-ui/react-alert-dialog": "^1.2.1",
+    "@tailwindcss/postcss": "^4.3.5",
     "@tanstack/react-query": "^5.66.9",
     "@trpc/client": "^11.0.0",
     "@trpc/react-query": "^11.0.0",
+    "@trpc/tanstack-react-query": "11.28.5",
+    "api": "*",
+    "lucide-react": "^1.84.0",
+    "next": "15.5.29",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "next": "15.5.29"
+    "sonner": "^2.0.8",
+    "superjson": "^2.2.7",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "typescript": "^5",
+    "@eslint/eslintrc": "^3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
-    "@eslint/eslintrc": "^3"
+    "typescript": "^5"
   }
 }
